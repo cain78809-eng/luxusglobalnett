@@ -4,10 +4,12 @@ function LogoCard({ airline }: { airline: Airline }) {
   return (
     <div className="shrink-0 h-24 w-44 md:h-28 md:w-52 rounded-2xl bg-white shadow-[0_2px_10px_rgba(3,34,54,0.08)] ring-1 ring-primary/5 flex items-center justify-center px-6">
       <img
-        src={`https://logo.clearbit.com/${airline.domain}`}
+        src={`https://pics.avs.io/240/80/${airline.iata}@2x.png`}
         alt={`${airline.name} logo`}
         loading="lazy"
-        className="max-h-12 md:max-h-14 max-w-full object-contain"
+        width={140}
+        height={44}
+        className="max-h-11 md:max-h-12 max-w-[150px] object-contain"
         onError={(e) => {
           const el = e.currentTarget;
           el.style.display = "none";
