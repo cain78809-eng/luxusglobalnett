@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import * as Icons from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Hero } from "@/components/site/Hero";
 import { SectionHead } from "@/components/site/SectionHead";
@@ -8,6 +7,8 @@ import { VisaCard } from "@/components/site/VisaCard";
 import { AirlinesMarquee } from "@/components/site/AirlinesMarquee";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Newsletter } from "@/components/site/Newsletter";
+import { Stamp, angleFor } from "@/components/site/Stamp";
+import { FlightPath } from "@/components/site/FlightPath";
 import { packages, visas, posts, services, whyChooseUs } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 
@@ -15,18 +16,20 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function Icon({ name, className }: { name: string; className?: string }) {
-  const C = (Icons as unknown as Record<string, React.ComponentType<{ className?: string }>>)[name] ?? Icons.Sparkles;
-  return <C className={className} />;
-}
 
 function Index() {
   return (
     <SiteLayout>
       <Hero />
 
+      {/* Flight-path bridge from hero to featured packages */}
+      <div className="relative -mt-4 h-14">
+        <FlightPath variant="curve" className="absolute inset-0 h-full w-full" />
+      </div>
+
       {/* Featured packages */}
-      <section className="py-24">
+      <section className="py-20">
+
         <div className="mx-auto max-w-7xl px-6">
           <SectionHead eyebrow="Featured Packages" title="Handpicked journeys, ready to book." viewAll={{ to: "/packages" }} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -65,40 +68,74 @@ function Index() {
               <Link to="/about">More about us</Link>
             </Button>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {whyChooseUs.map((w) => (
-              <div key={w.title} className="rounded-2xl bg-card border border-border p-5">
-                <div className="h-11 w-11 rounded-xl bg-primary/10 text-primary grid place-items-center">
-                  <Icon name={w.icon} className="h-5 w-5" />
+          {/* Why choose us — asymmetric bento with 24h emergency as wide highlight */}
+          <div className="grid gap-4 sm:grid-cols-6">
+            {whyChooseUs.map((w, i) => {
+              const wide = /emergency|24/i.test(w.title);
+              const span = wide ? "sm:col-span-6" : i % 3 === 0 ? "sm:col-span-3" : "sm:col-span-3";
+              const offset = i % 2 === 1 ? "sm:translate-y-3" : "";
+              return (
+                <div
+                  key={w.title}
+                  className={`${span} ${offset} rounded-2xl bg-card border border-border p-5 flex ${wide ? "sm:flex-row sm:items-center gap-6" : "flex-col"}`}
+                >
+                  <Stamp icon={w.icon} angle={angleFor(w.title, 6)} size={wide ? "lg" : "md"} variant="onLight" />
+                  <div className={wide ? "flex-1" : "mt-4"}>
+                    <div className="font-display font-semibold">{w.title}</div>
+                    <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{w.desc}</p>
+                  </div>
                 </div>
-                <div className="mt-4 font-display font-semibold">{w.title}</div>
-                <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{w.desc}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Services */}
-      <section className="py-24 bg-primary text-primary-foreground">
-        <div className="mx-auto max-w-7xl px-6">
+      {/* Services — passport stamp treatment on navy */}
+      <section className="relative py-24 bg-primary text-primary-foreground overflow-hidden">
+        <FlightPath variant="wave" className="absolute inset-x-0 top-8 h-24 w-full opacity-60" />
+        <FlightPath variant="curve" className="absolute inset-x-0 bottom-6 h-24 w-full opacity-40 rotate-180" />
+        <div className="relative mx-auto max-w-7xl px-6">
           <div className="max-w-2xl">
             <div className="text-xs uppercase tracking-[0.24em] text-gold font-semibold">Our Professional Services</div>
             <h2 className="mt-2 font-display text-3xl md:text-5xl font-semibold">Everything you need under one roof.</h2>
           </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((s) => (
-              <div key={s.title} className="rounded-2xl border border-primary-foreground/10 bg-primary-foreground/[0.03] p-6 hover:bg-primary-foreground/[0.06] hover:border-gold/40 transition">
-                <div className="h-11 w-11 rounded-xl bg-gold/20 text-gold grid place-items-center">
-                  <Icon name={s.icon} className="h-5 w-5" />
+          {/* Asymmetric stamp bento */}
+          <div className="mt-14 grid gap-5 sm:grid-cols-6 lg:grid-cols-12">
+            {services.map((s, i) => {
+              // vary spans + vertical offsets so it doesn't read as a machine grid
+              const spans = [
+                "sm:col-span-3 lg:col-span-4",
+                "sm:col-span-3 lg:col-span-3",
+                "sm:col-span-3 lg:col-span-5",
+                "sm:col-span-3 lg:col-span-3",
+                "sm:col-span-3 lg:col-span-5",
+                "sm:col-span-3 lg:col-span-4",
+                "sm:col-span-3 lg:col-span-3",
+                "sm:col-span-6 lg:col-span-5",
+              ];
+              const offset = i % 3 === 1 ? "lg:translate-y-4" : i % 3 === 2 ? "lg:-translate-y-2" : "";
+              return (
+                <div
+                  key={s.title}
+                  className={`${spans[i % spans.length]} ${offset} group relative rounded-2xl border border-primary-foreground/10 bg-primary-foreground/[0.03] p-6 hover:bg-primary-foreground/[0.06] hover:border-gold/40 transition flex items-start gap-5`}
+                >
+                  <Stamp icon={s.icon} angle={angleFor(s.title, 7)} size="md" />
+                  <div className="min-w-0">
+                    <div className="font-display font-semibold text-lg">{s.title}</div>
+                    <p className="mt-1 text-sm text-primary-foreground/70 leading-relaxed">{s.desc}</p>
+                  </div>
                 </div>
-                <div className="mt-5 font-display font-semibold text-lg">{s.title}</div>
-                <p className="mt-1 text-sm text-primary-foreground/70 leading-relaxed">{s.desc}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
+
+      {/* Flight-path bridge to marquee */}
+      <div className="relative -mt-6 mb-2 h-16">
+        <FlightPath variant="arc" className="absolute inset-0 h-full w-full" />
+      </div>
 
       <AirlinesMarquee />
 
