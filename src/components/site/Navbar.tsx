@@ -41,8 +41,8 @@ export function Navbar() {
         <Link to="/" className="flex items-center shrink-0" aria-label="Luxus Global Travel & Tours — Home">
           <img
             src={logo.url}
-            alt=""
-            className="h-10 md:h-11 w-auto object-contain"
+            alt="Luxus Global Travel & Tours"
+            className="h-14 md:h-16 w-auto object-contain"
           />
         </Link>
 
