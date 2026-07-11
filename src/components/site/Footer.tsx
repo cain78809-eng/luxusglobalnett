@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Youtube, Mail, Phone, MapPin } from "lucide-react";
 import { PHONE, EMAIL, ADDRESS } from "@/lib/data";
+import logo from "@/assets/luxus-logo.jpg.asset.json";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -8,12 +9,8 @@ export function Footer() {
     <footer className="mt-24 bg-primary text-primary-foreground">
       <div className="mx-auto max-w-7xl px-6 py-16 grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-2.5">
-            <div className="relative h-10 w-10 rounded-full bg-gold text-gold-foreground grid place-items-center font-display text-lg font-semibold">L</div>
-            <div className="leading-tight">
-              <div className="font-display text-lg font-semibold">Luxus Global</div>
-              <div className="text-[10px] uppercase tracking-[0.18em] text-primary-foreground/70">Travel & Tours (Pvt) Ltd</div>
-            </div>
+          <div className="flex items-center">
+            <img src={logo.url} alt="Luxus Global Travel & Tours" className="h-14 w-auto object-contain" />
           </div>
           <p className="mt-5 text-sm text-primary-foreground/70 leading-relaxed max-w-sm">
             Karachi-based full-service travel company — visas, flights, hotels, tours and Hajj & Umrah, delivered with a single point of contact.
