@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import * as Icons from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Hero } from "@/components/site/Hero";
 import { SectionHead } from "@/components/site/SectionHead";
@@ -8,6 +7,8 @@ import { VisaCard } from "@/components/site/VisaCard";
 import { AirlinesMarquee } from "@/components/site/AirlinesMarquee";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Newsletter } from "@/components/site/Newsletter";
+import { Stamp, angleFor } from "@/components/site/Stamp";
+import { FlightPath } from "@/components/site/FlightPath";
 import { packages, visas, posts, services, whyChooseUs } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 
@@ -15,10 +16,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function Icon({ name, className }: { name: string; className?: string }) {
-  const C = (Icons as unknown as Record<string, React.ComponentType<{ className?: string }>>)[name] ?? Icons.Sparkles;
-  return <C className={className} />;
-}
 
 function Index() {
   return (
