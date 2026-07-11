@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
-import * as Icons from "lucide-react";
+import { Stamp, angleFor } from "@/components/site/Stamp";
 import { whyChooseUs, services } from "@/lib/data";
 
 export const Route = createFileRoute("/about")({
@@ -16,10 +16,6 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
-function Icon({ name, className }: { name: string; className?: string }) {
-  const C = (Icons as unknown as Record<string, React.ComponentType<{ className?: string }>>)[name] ?? Icons.Sparkles;
-  return <C className={className} />;
-}
 
 function AboutPage() {
   return (
@@ -36,14 +32,21 @@ function AboutPage() {
       <section className="py-16 bg-cream border-y border-border">
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="font-display text-3xl md:text-4xl font-semibold">Why choose Luxus Global</h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {whyChooseUs.map((w) => (
-              <div key={w.title} className="rounded-2xl bg-card border border-border p-6">
-                <Icon name={w.icon} className="h-6 w-6 text-gold" />
-                <div className="mt-4 font-display font-semibold">{w.title}</div>
-                <p className="mt-1 text-sm text-muted-foreground">{w.desc}</p>
-              </div>
-            ))}
+          <div className="mt-10 grid gap-5 sm:grid-cols-6">
+            {whyChooseUs.map((w, i) => {
+              const wide = /emergency|24/i.test(w.title);
+              const span = wide ? "sm:col-span-6" : "sm:col-span-3 lg:col-span-2";
+              const offset = i % 2 === 1 ? "lg:translate-y-3" : "";
+              return (
+                <div key={w.title} className={`${span} ${offset} rounded-2xl bg-card border border-border p-6 flex ${wide ? "flex-row items-center gap-6" : "flex-col"}`}>
+                  <Stamp icon={w.icon} angle={angleFor(w.title, 6)} size={wide ? "lg" : "md"} variant="onLight" />
+                  <div className={wide ? "flex-1" : "mt-4"}>
+                    <div className="font-display font-semibold">{w.title}</div>
+                    <p className="mt-1 text-sm text-muted-foreground">{w.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -51,17 +54,33 @@ function AboutPage() {
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="font-display text-3xl md:text-4xl font-semibold">What we do</h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((s) => (
-              <div key={s.title} className="rounded-2xl bg-card border border-border p-6">
-                <Icon name={s.icon} className="h-6 w-6 text-primary" />
-                <div className="mt-4 font-display font-semibold">{s.title}</div>
-                <p className="mt-1 text-sm text-muted-foreground">{s.desc}</p>
-              </div>
-            ))}
+          <div className="mt-10 grid gap-5 sm:grid-cols-6 lg:grid-cols-12">
+            {services.map((s, i) => {
+              const spans = [
+                "sm:col-span-3 lg:col-span-4",
+                "sm:col-span-3 lg:col-span-3",
+                "sm:col-span-3 lg:col-span-5",
+                "sm:col-span-3 lg:col-span-3",
+                "sm:col-span-3 lg:col-span-5",
+                "sm:col-span-3 lg:col-span-4",
+                "sm:col-span-3 lg:col-span-3",
+                "sm:col-span-6 lg:col-span-5",
+              ];
+              const offset = i % 3 === 1 ? "lg:translate-y-3" : i % 3 === 2 ? "lg:-translate-y-2" : "";
+              return (
+                <div key={s.title} className={`${spans[i % spans.length]} ${offset} rounded-2xl bg-card border border-border p-6 flex items-start gap-5`}>
+                  <Stamp icon={s.icon} angle={angleFor(s.title, 7)} size="md" variant="onLight" />
+                  <div className="min-w-0">
+                    <div className="font-display font-semibold">{s.title}</div>
+                    <p className="mt-1 text-sm text-muted-foreground">{s.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
     </SiteLayout>
   );
 }
+

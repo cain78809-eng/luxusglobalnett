@@ -22,8 +22,14 @@ function Index() {
     <SiteLayout>
       <Hero />
 
+      {/* Flight-path bridge from hero to featured packages */}
+      <div className="relative -mt-4 h-14">
+        <FlightPath variant="curve" className="absolute inset-0 h-full w-full" />
+      </div>
+
       {/* Featured packages */}
-      <section className="py-24">
+      <section className="py-20">
+
         <div className="mx-auto max-w-7xl px-6">
           <SectionHead eyebrow="Featured Packages" title="Handpicked journeys, ready to book." viewAll={{ to: "/packages" }} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
