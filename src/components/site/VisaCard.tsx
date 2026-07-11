@@ -7,7 +7,7 @@ export function VisaCard({ visa }: { visa: Visa }) {
     <Link
       to="/visas/$slug"
       params={{ slug: visa.slug }}
-      className="group flex flex-col rounded-2xl bg-card border border-border p-5 hover:border-primary/40 hover:shadow-md transition-all"
+      className="group flex flex-col rounded-2xl bg-card border border-border p-5 hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
     >
       <div className="flex items-center gap-3">
         <div className="h-12 w-12 rounded-full overflow-hidden ring-2 ring-gold/60 ring-offset-2 ring-offset-card bg-secondary shrink-0 grid place-items-center">

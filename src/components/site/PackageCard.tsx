@@ -9,7 +9,7 @@ export function PackageCard({ pkg }: { pkg: Package }) {
     <Link
       to="/packages/$slug"
       params={{ slug: pkg.slug }}
-      className="group block rounded-2xl bg-card border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-16px_rgba(0,60,50,0.12)] overflow-hidden hover:shadow-[0_2px_4px_rgba(0,0,0,0.06),0_16px_40px_-16px_rgba(0,60,50,0.22)] hover:-translate-y-0.5 transition-all"
+      className="group block rounded-2xl bg-card border border-border shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-16px_rgba(0,60,50,0.12)] overflow-hidden hover:shadow-[0_2px_4px_rgba(0,0,0,0.06),0_16px_40px_-16px_rgba(0,60,50,0.22)] hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         <img

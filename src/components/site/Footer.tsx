@@ -9,19 +9,32 @@ export function Footer() {
     <footer className="mt-24 bg-primary text-primary-foreground">
       <div className="mx-auto max-w-7xl px-6 py-16 grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
         <div>
-          <div className="flex items-center">
-            <img src={logo.url} alt="Luxus Global Travel & Tours" className="h-14 w-auto object-contain" />
-          </div>
+          <Link to="/" className="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm" aria-label="Luxus Global Travel & Tours — Home">
+            <img src={logo.url} alt="" className="h-14 w-auto object-contain" />
+          </Link>
           <p className="mt-5 text-sm text-primary-foreground/70 leading-relaxed max-w-sm">
             Karachi-based full-service travel company — visas, flights, hotels, tours and Hajj & Umrah, delivered with a single point of contact.
           </p>
-          <div className="mt-6 flex gap-2">
-            {[Facebook, Instagram, Linkedin, Youtube].map((Icon, i) => (
-              <a key={i} href="#" aria-label="social" className="h-9 w-9 rounded-full border border-primary-foreground/20 grid place-items-center hover:bg-gold hover:text-gold-foreground hover:border-gold transition">
-                <Icon className="h-4 w-4" />
-              </a>
+          <ul className="mt-6 flex gap-2">
+            {[
+              { Icon: Facebook, label: "Facebook", href: "https://facebook.com/" },
+              { Icon: Instagram, label: "Instagram", href: "https://instagram.com/" },
+              { Icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/" },
+              { Icon: Youtube, label: "YouTube", href: "https://youtube.com/" },
+            ].map(({ Icon, label, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  aria-label={`Luxus Global on ${label}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="h-10 w-10 rounded-full border border-primary-foreground/20 grid place-items-center hover:bg-gold hover:text-gold-foreground hover:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold transition"
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
         <FooterCol title="Packages" links={[
