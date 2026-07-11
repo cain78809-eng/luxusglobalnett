@@ -9,38 +9,220 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as HajjUmrahRouteImport } from './routes/hajj-umrah'
+import { Route as EventsRouteImport } from './routes/events'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CareerRouteImport } from './routes/career'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as VisasIndexRouteImport } from './routes/visas.index'
+import { Route as PackagesIndexRouteImport } from './routes/packages.index'
+import { Route as BlogsIndexRouteImport } from './routes/blogs.index'
+import { Route as VisasSlugRouteImport } from './routes/visas.$slug'
+import { Route as PackagesSlugRouteImport } from './routes/packages.$slug'
+import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
 
+const HajjUmrahRoute = HajjUmrahRouteImport.update({
+  id: '/hajj-umrah',
+  path: '/hajj-umrah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareerRoute = CareerRouteImport.update({
+  id: '/career',
+  path: '/career',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VisasIndexRoute = VisasIndexRouteImport.update({
+  id: '/visas/',
+  path: '/visas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PackagesIndexRoute = PackagesIndexRouteImport.update({
+  id: '/packages/',
+  path: '/packages/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogsIndexRoute = BlogsIndexRouteImport.update({
+  id: '/blogs/',
+  path: '/blogs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisasSlugRoute = VisasSlugRouteImport.update({
+  id: '/visas/$slug',
+  path: '/visas/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PackagesSlugRoute = PackagesSlugRouteImport.update({
+  id: '/packages/$slug',
+  path: '/packages/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogsSlugRoute = BlogsSlugRouteImport.update({
+  id: '/blogs/$slug',
+  path: '/blogs/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/career': typeof CareerRoute
+  '/contact': typeof ContactRoute
+  '/events': typeof EventsRoute
+  '/hajj-umrah': typeof HajjUmrahRoute
+  '/blogs/$slug': typeof BlogsSlugRoute
+  '/packages/$slug': typeof PackagesSlugRoute
+  '/visas/$slug': typeof VisasSlugRoute
+  '/blogs/': typeof BlogsIndexRoute
+  '/packages/': typeof PackagesIndexRoute
+  '/visas/': typeof VisasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/career': typeof CareerRoute
+  '/contact': typeof ContactRoute
+  '/events': typeof EventsRoute
+  '/hajj-umrah': typeof HajjUmrahRoute
+  '/blogs/$slug': typeof BlogsSlugRoute
+  '/packages/$slug': typeof PackagesSlugRoute
+  '/visas/$slug': typeof VisasSlugRoute
+  '/blogs': typeof BlogsIndexRoute
+  '/packages': typeof PackagesIndexRoute
+  '/visas': typeof VisasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/career': typeof CareerRoute
+  '/contact': typeof ContactRoute
+  '/events': typeof EventsRoute
+  '/hajj-umrah': typeof HajjUmrahRoute
+  '/blogs/$slug': typeof BlogsSlugRoute
+  '/packages/$slug': typeof PackagesSlugRoute
+  '/visas/$slug': typeof VisasSlugRoute
+  '/blogs/': typeof BlogsIndexRoute
+  '/packages/': typeof PackagesIndexRoute
+  '/visas/': typeof VisasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/career'
+    | '/contact'
+    | '/events'
+    | '/hajj-umrah'
+    | '/blogs/$slug'
+    | '/packages/$slug'
+    | '/visas/$slug'
+    | '/blogs/'
+    | '/packages/'
+    | '/visas/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/career'
+    | '/contact'
+    | '/events'
+    | '/hajj-umrah'
+    | '/blogs/$slug'
+    | '/packages/$slug'
+    | '/visas/$slug'
+    | '/blogs'
+    | '/packages'
+    | '/visas'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/career'
+    | '/contact'
+    | '/events'
+    | '/hajj-umrah'
+    | '/blogs/$slug'
+    | '/packages/$slug'
+    | '/visas/$slug'
+    | '/blogs/'
+    | '/packages/'
+    | '/visas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  CareerRoute: typeof CareerRoute
+  ContactRoute: typeof ContactRoute
+  EventsRoute: typeof EventsRoute
+  HajjUmrahRoute: typeof HajjUmrahRoute
+  BlogsSlugRoute: typeof BlogsSlugRoute
+  PackagesSlugRoute: typeof PackagesSlugRoute
+  VisasSlugRoute: typeof VisasSlugRoute
+  BlogsIndexRoute: typeof BlogsIndexRoute
+  PackagesIndexRoute: typeof PackagesIndexRoute
+  VisasIndexRoute: typeof VisasIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/hajj-umrah': {
+      id: '/hajj-umrah'
+      path: '/hajj-umrah'
+      fullPath: '/hajj-umrah'
+      preLoaderRoute: typeof HajjUmrahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/career': {
+      id: '/career'
+      path: '/career'
+      fullPath: '/career'
+      preLoaderRoute: typeof CareerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +230,64 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/visas/': {
+      id: '/visas/'
+      path: '/visas'
+      fullPath: '/visas/'
+      preLoaderRoute: typeof VisasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/packages/': {
+      id: '/packages/'
+      path: '/packages'
+      fullPath: '/packages/'
+      preLoaderRoute: typeof PackagesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blogs/': {
+      id: '/blogs/'
+      path: '/blogs'
+      fullPath: '/blogs/'
+      preLoaderRoute: typeof BlogsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visas/$slug': {
+      id: '/visas/$slug'
+      path: '/visas/$slug'
+      fullPath: '/visas/$slug'
+      preLoaderRoute: typeof VisasSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/packages/$slug': {
+      id: '/packages/$slug'
+      path: '/packages/$slug'
+      fullPath: '/packages/$slug'
+      preLoaderRoute: typeof PackagesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blogs/$slug': {
+      id: '/blogs/$slug'
+      path: '/blogs/$slug'
+      fullPath: '/blogs/$slug'
+      preLoaderRoute: typeof BlogsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  CareerRoute: CareerRoute,
+  ContactRoute: ContactRoute,
+  EventsRoute: EventsRoute,
+  HajjUmrahRoute: HajjUmrahRoute,
+  BlogsSlugRoute: BlogsSlugRoute,
+  PackagesSlugRoute: PackagesSlugRoute,
+  VisasSlugRoute: VisasSlugRoute,
+  BlogsIndexRoute: BlogsIndexRoute,
+  PackagesIndexRoute: PackagesIndexRoute,
+  VisasIndexRoute: VisasIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
