@@ -233,9 +233,10 @@ function RecordDialog({
       if (typeof v === "string" && v.trim() === "" && !f.required) v = null;
       payload[f.name] = v;
     }
+    const client = supabase.from(table.key) as any;
     const q = isEdit
-      ? supabase.from(table.key).update(payload).eq("id", record!.id).select().single()
-      : supabase.from(table.key).insert(payload).select().single();
+      ? client.update(payload).eq("id", record!.id).select().single()
+      : client.insert(payload).select().single();
     const { data, error } = await q;
     setSaving(false);
     if (error) { toast.error(error.message); return; }
