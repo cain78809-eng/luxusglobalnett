@@ -125,10 +125,19 @@
 }
 
 @utility marquee {
-  animation: marquee 40s linear infinite;
+  animation: marquee 50s linear infinite;
 }
-
+@utility marquee-reverse {
+  animation: marquee 55s linear infinite reverse;
+}
+.marquee-pause:hover .marquee,
+.marquee-pause:hover .marquee-reverse {
+  animation-play-state: paused;
+}
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .marquee-reverse { animation: none !important; transform: none !important; }
 }
