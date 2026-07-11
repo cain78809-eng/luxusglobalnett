@@ -44,38 +44,38 @@
 :root {
   --radius: 0.75rem;
 
-  /* Deep emerald primary, warm cream backgrounds, gold accent */
-  --background: oklch(0.985 0.008 90);
-  --foreground: oklch(0.22 0.03 165);
-  --cream: oklch(0.965 0.015 85);
-  --ink: oklch(0.18 0.025 165);
+  /* Brand: navy #032236 primary, gold #E1BE78 accent */
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --cream: #fafafa;
+  --ink: #032236;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.03 165);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.03 165);
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
 
-  --primary: oklch(0.32 0.06 165);
-  --primary-foreground: oklch(0.98 0.01 90);
+  --primary: #032236;
+  --primary-foreground: #ffffff;
 
-  --secondary: oklch(0.94 0.015 165);
-  --secondary-foreground: oklch(0.25 0.04 165);
+  --secondary: #f2f4f6;
+  --secondary-foreground: #032236;
 
-  --muted: oklch(0.955 0.012 85);
-  --muted-foreground: oklch(0.48 0.02 165);
+  --muted: #f5f6f7;
+  --muted-foreground: #5b6570;
 
-  --accent: oklch(0.94 0.02 165);
-  --accent-foreground: oklch(0.25 0.04 165);
+  --accent: #f5efe1;
+  --accent-foreground: #032236;
 
-  --gold: oklch(0.72 0.13 78);
-  --gold-foreground: oklch(0.2 0.03 165);
+  --gold: #E1BE78;
+  --gold-foreground: #032236;
 
   --destructive: oklch(0.55 0.22 27);
-  --destructive-foreground: oklch(0.98 0 0);
+  --destructive-foreground: #ffffff;
 
-  --border: oklch(0.9 0.015 100);
-  --input: oklch(0.9 0.015 100);
-  --ring: oklch(0.32 0.06 165);
+  --border: #e6e8ec;
+  --input: #e6e8ec;
+  --ring: #032236;
 }
 
 .dark {
