@@ -111,6 +111,11 @@
   html {
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    font-size: 16.5px;
+    line-height: 1.6;
+  }
+  @media (min-width: 768px) {
+    html { font-size: 17px; }
   }
   body {
     background-color: var(--color-background);
