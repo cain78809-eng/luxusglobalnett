@@ -14,16 +14,207 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      blog_posts: {
+        Row: {
+          author: string
+          body: string
+          created_at: string
+          date: string
+          excerpt: string
+          id: string
+          image: string
+          slug: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          author?: string
+          body?: string
+          created_at?: string
+          date: string
+          excerpt?: string
+          id?: string
+          image: string
+          slug: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author?: string
+          body?: string
+          created_at?: string
+          date?: string
+          excerpt?: string
+          id?: string
+          image?: string
+          slug?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      packages: {
+        Row: {
+          badge: string | null
+          category: string
+          city: string
+          created_at: string
+          date: string
+          days: number
+          id: string
+          image: string
+          price: number
+          slug: string
+          sort_order: number
+          summary: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          badge?: string | null
+          category: string
+          city?: string
+          created_at?: string
+          date: string
+          days?: number
+          id?: string
+          image: string
+          price?: number
+          slug: string
+          sort_order?: number
+          summary?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          badge?: string | null
+          category?: string
+          city?: string
+          created_at?: string
+          date?: string
+          days?: number
+          id?: string
+          image?: string
+          price?: number
+          slug?: string
+          sort_order?: number
+          summary?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      testimonials: {
+        Row: {
+          created_at: string
+          id: string
+          initials: string
+          name: string
+          quote: string
+          role: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          initials?: string
+          name: string
+          quote: string
+          role?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          initials?: string
+          name?: string
+          quote?: string
+          role?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      visas: {
+        Row: {
+          country: string
+          created_at: string
+          flag: string
+          id: string
+          processing: string
+          slug: string
+          sort_order: number
+          starting_price: number
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          country: string
+          created_at?: string
+          flag?: string
+          id?: string
+          processing?: string
+          slug: string
+          sort_order?: number
+          starting_price?: number
+          type: string
+          updated_at?: string
+        }
+        Update: {
+          country?: string
+          created_at?: string
+          flag?: string
+          id?: string
+          processing?: string
+          slug?: string
+          sort_order?: number
+          starting_price?: number
+          type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +341,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
