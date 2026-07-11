@@ -29,19 +29,18 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all ${
-        scrolled ? "bg-background/90 backdrop-blur border-b border-border shadow-sm" : "bg-background/70 backdrop-blur-sm"
+      className={`sticky top-0 z-50 transition-all bg-primary text-primary-foreground ${
+        scrolled ? "shadow-md border-b border-primary-foreground/10" : ""
       }`}
     >
       <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between gap-6">
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
-          <div className="relative h-9 w-9 rounded-full bg-primary text-primary-foreground grid place-items-center font-display text-lg font-semibold">
+          <div className="relative h-9 w-9 rounded-full bg-gold text-gold-foreground grid place-items-center font-display text-lg font-semibold">
             L
-            <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-gold border-2 border-background" />
           </div>
           <div className="leading-tight">
-            <div className="font-display text-base font-semibold tracking-tight">Luxus Global</div>
-            <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Travel & Tours</div>
+            <div className="font-display text-base font-semibold tracking-tight text-gold">Luxus Global</div>
+            <div className="text-[10px] uppercase tracking-[0.18em] text-primary-foreground/70">Travel & Tours</div>
           </div>
         </Link>
 
@@ -50,8 +49,8 @@ export function Navbar() {
             <Link
               key={item.to}
               to={item.to}
-              className="px-3 py-2 text-sm text-foreground/80 hover:text-primary transition-colors relative"
-              activeProps={{ className: "text-primary font-medium" }}
+              className="px-3 py-2 text-sm text-primary-foreground/85 hover:text-gold transition-colors relative border-b-2 border-transparent hover:border-gold"
+              activeProps={{ className: "text-gold font-medium border-b-2 border-gold" }}
               activeOptions={{ exact: item.to === "/" }}
             >
               {item.label}
@@ -65,7 +64,7 @@ export function Navbar() {
           </Button>
           <button
             aria-label="Menu"
-            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-muted"
+            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-primary-foreground/10"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -74,15 +73,15 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-border bg-background">
+        <div className="lg:hidden border-t border-primary-foreground/10 bg-primary">
           <div className="px-6 py-3 flex flex-col">
             {NAV.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpen(false)}
-                className="py-2.5 text-sm text-foreground/80"
-                activeProps={{ className: "text-primary font-medium" }}
+                className="py-2.5 text-sm text-primary-foreground/85"
+                activeProps={{ className: "text-gold font-medium" }}
                 activeOptions={{ exact: item.to === "/" }}
               >
                 {item.label}
