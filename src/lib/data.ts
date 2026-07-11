@@ -123,26 +123,27 @@ export type Visa = {
   country: string;
   type: string;
   flag: string;
+  iso: string; // ISO 3166-1 alpha-2 (lowercase); "eu" for Schengen
   processing: string;
   startingPrice: number;
 };
 
 export const visas: Visa[] = [
-  { slug: "australia", country: "Australia", type: "Visitor Visa", flag: "🇦🇺", processing: "20–30 days", startingPrice: 45000 },
-  { slug: "azerbaijan", country: "Azerbaijan", type: "E-Visa", flag: "🇦🇿", processing: "3–5 days", startingPrice: 12000 },
-  { slug: "bahrain", country: "Bahrain", type: "E-Visa", flag: "🇧🇭", processing: "5–7 days", startingPrice: 15000 },
-  { slug: "cambodia", country: "Cambodia", type: "E-Visa", flag: "🇰🇭", processing: "5–7 days", startingPrice: 14000 },
-  { slug: "canada", country: "Canada", type: "Sticker Visa", flag: "🇨🇦", processing: "30–60 days", startingPrice: 55000 },
-  { slug: "china", country: "China", type: "Sticker Visa", flag: "🇨🇳", processing: "10–15 days", startingPrice: 30000 },
-  { slug: "dubai-30", country: "Dubai", type: "30-Day Visa", flag: "🇦🇪", processing: "3–5 days", startingPrice: 22000 },
-  { slug: "dubai-60", country: "Dubai", type: "60-Day Visa", flag: "🇦🇪", processing: "3–5 days", startingPrice: 32000 },
-  { slug: "dubai-5y", country: "Dubai", type: "5-Year Multiple", flag: "🇦🇪", processing: "7–10 days", startingPrice: 95000 },
-  { slug: "indonesia", country: "Indonesia", type: "Sticker Visa", flag: "🇮🇩", processing: "10–15 days", startingPrice: 20000 },
-  { slug: "japan", country: "Japan", type: "Sticker Visa", flag: "🇯🇵", processing: "10–15 days", startingPrice: 28000 },
-  { slug: "malaysia", country: "Malaysia", type: "E-Visa", flag: "🇲🇾", processing: "3–5 days", startingPrice: 12000 },
-  { slug: "uk", country: "United Kingdom", type: "Visitor Visa", flag: "🇬🇧", processing: "15–30 days", startingPrice: 60000 },
-  { slug: "usa", country: "United States", type: "B1/B2 Visa", flag: "🇺🇸", processing: "45–90 days", startingPrice: 65000 },
-  { slug: "schengen", country: "Europe", type: "Schengen Visa", flag: "🇪🇺", processing: "15–30 days", startingPrice: 40000 },
+  { slug: "australia", country: "Australia", type: "Visitor Visa", flag: "🇦🇺", iso: "au", processing: "20–30 days", startingPrice: 45000 },
+  { slug: "azerbaijan", country: "Azerbaijan", type: "E-Visa", flag: "🇦🇿", iso: "az", processing: "3–5 days", startingPrice: 12000 },
+  { slug: "bahrain", country: "Bahrain", type: "E-Visa", flag: "🇧🇭", iso: "bh", processing: "5–7 days", startingPrice: 15000 },
+  { slug: "cambodia", country: "Cambodia", type: "E-Visa", flag: "🇰🇭", iso: "kh", processing: "5–7 days", startingPrice: 14000 },
+  { slug: "canada", country: "Canada", type: "Sticker Visa", flag: "🇨🇦", iso: "ca", processing: "30–60 days", startingPrice: 55000 },
+  { slug: "china", country: "China", type: "Sticker Visa", flag: "🇨🇳", iso: "cn", processing: "10–15 days", startingPrice: 30000 },
+  { slug: "dubai-30", country: "Dubai", type: "30-Day Visa", flag: "🇦🇪", iso: "ae", processing: "3–5 days", startingPrice: 22000 },
+  { slug: "dubai-60", country: "Dubai", type: "60-Day Visa", flag: "🇦🇪", iso: "ae", processing: "3–5 days", startingPrice: 32000 },
+  { slug: "dubai-5y", country: "Dubai", type: "5-Year Multiple", flag: "🇦🇪", iso: "ae", processing: "7–10 days", startingPrice: 95000 },
+  { slug: "indonesia", country: "Indonesia", type: "Sticker Visa", flag: "🇮🇩", iso: "id", processing: "10–15 days", startingPrice: 20000 },
+  { slug: "japan", country: "Japan", type: "Sticker Visa", flag: "🇯🇵", iso: "jp", processing: "10–15 days", startingPrice: 28000 },
+  { slug: "malaysia", country: "Malaysia", type: "E-Visa", flag: "🇲🇾", iso: "my", processing: "3–5 days", startingPrice: 12000 },
+  { slug: "uk", country: "United Kingdom", type: "Visitor Visa", flag: "🇬🇧", iso: "gb", processing: "15–30 days", startingPrice: 60000 },
+  { slug: "usa", country: "United States", type: "B1/B2 Visa", flag: "🇺🇸", iso: "us", processing: "45–90 days", startingPrice: 65000 },
+  { slug: "schengen", country: "Europe", type: "Schengen Visa", flag: "🇪🇺", iso: "eu", processing: "15–30 days", startingPrice: 40000 },
 ];
 
 export type Post = {
