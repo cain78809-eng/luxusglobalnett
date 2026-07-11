@@ -33,7 +33,7 @@ function Row({ items, reverse = false }: { items: Airline[]; reverse?: boolean }
     <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
       <div className={`flex gap-6 w-max ${reverse ? "marquee-reverse" : "marquee"}`}>
         {doubled.map((a, i) => (
-          <LogoCard key={`${a.domain}-${i}`} airline={a} />
+          <LogoCard key={`${a.iata}-${i}`} airline={a} />
         ))}
       </div>
     </div>
