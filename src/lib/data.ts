@@ -7,7 +7,7 @@ import dubai from "@/assets/pkg-dubai.jpg";
 
 export const WHATSAPP = "https://wa.me/923372015913";
 export const PHONE = "0337-2015913";
-export const EMAIL = "info@luxusglobal.com.pk";
+export const EMAIL = "luxusglobal15@gmail.com";
 export const ADDRESS = "Shop No 45, Second Floor, Lavish Mall, Karachi, Pakistan";
 
 export type Package = {
