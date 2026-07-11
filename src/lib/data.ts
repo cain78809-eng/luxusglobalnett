@@ -171,9 +171,36 @@ export const testimonials = [
   { name: "Bilal Ahmed", role: "Baku Family Trip", quote: "Excellent value. Custom itinerary for our family of six with airport pickups and Urdu-speaking guide arranged.", initials: "BA" },
 ];
 
-export const airlines = [
-  "Emirates", "Qatar Airways", "Turkish Airlines", "Etihad", "Saudi Airlines", "PIA",
-  "Oman Air", "Singapore Airlines", "Malaysia Airlines", "Thai Airways", "Fly Dubai", "Air Arabia",
+export type Airline = { name: string; domain: string };
+export const airlines: Airline[] = [
+  { name: "Air Arabia", domain: "airarabia.com" },
+  { name: "Air China", domain: "airchina.com" },
+  { name: "airblue", domain: "airblue.com" },
+  { name: "Air France", domain: "airfrance.com" },
+  { name: "American Airlines", domain: "aa.com" },
+  { name: "British Airways", domain: "britishairways.com" },
+  { name: "Cathay Pacific", domain: "cathaypacific.com" },
+  { name: "China Southern", domain: "csair.com" },
+  { name: "Etihad Airways", domain: "etihad.com" },
+  { name: "Emirates", domain: "emirates.com" },
+  { name: "flydubai", domain: "flydubai.com" },
+  { name: "Gulf Air", domain: "gulfair.com" },
+  { name: "Japan Airlines", domain: "jal.com" },
+  { name: "Kuwait Airways", domain: "kuwaitairways.com" },
+  { name: "Malaysia Airlines", domain: "malaysiaairlines.com" },
+  { name: "Malindo Air", domain: "batikair.com" },
+  { name: "Oman Air", domain: "omanair.com" },
+  { name: "Pakistan International Airlines", domain: "piac.com.pk" },
+  { name: "Qantas", domain: "qantas.com" },
+  { name: "Qatar Airways", domain: "qatarairways.com" },
+  { name: "Royal Brunei Airlines", domain: "flyroyalbrunei.com" },
+  { name: "KLM Royal Dutch Airlines", domain: "klm.com" },
+  { name: "Saudia", domain: "saudia.com" },
+  { name: "Shaheen Air", domain: "shaheenair.com" },
+  { name: "Singapore Airlines", domain: "singaporeair.com" },
+  { name: "SriLankan Airlines", domain: "srilankan.com" },
+  { name: "Thai Airways", domain: "thaiairways.com" },
+  { name: "Turkish Airlines", domain: "turkishairlines.com" },
 ];
 
 export const services = [
