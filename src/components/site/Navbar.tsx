@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WHATSAPP } from "@/lib/data";
+import logo from "@/assets/luxus-logo.jpg.asset.json";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -34,14 +35,8 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between gap-6">
-        <Link to="/" className="flex items-center gap-2.5 shrink-0">
-          <div className="relative h-9 w-9 rounded-full bg-gold text-gold-foreground grid place-items-center font-display text-lg font-semibold">
-            L
-          </div>
-          <div className="leading-tight">
-            <div className="font-display text-base font-semibold tracking-tight text-gold">Luxus Global</div>
-            <div className="text-[10px] uppercase tracking-[0.18em] text-primary-foreground/70">Travel & Tours</div>
-          </div>
+        <Link to="/" className="flex items-center shrink-0" aria-label="Luxus Global Travel & Tours">
+          <img src={logo.url} alt="Luxus Global Travel & Tours" className="h-11 w-auto object-contain" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1">
