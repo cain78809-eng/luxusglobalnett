@@ -73,20 +73,22 @@ export function Navbar() {
           </a>
 
           <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger asChild>
-              <button
-                type="button"
-                aria-label={open ? "Close menu" : "Open menu"}
-                aria-expanded={open}
-                className="inline-flex h-10 w-10 md:h-11 md:w-11 items-center justify-center rounded-full border border-primary-foreground/20 bg-primary-foreground/5 text-primary-foreground hover:bg-primary-foreground/15 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-              >
-                {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
-              </button>
-            </SheetTrigger>
-            <SheetContent
-              side="right"
-              className="w-[85vw] max-w-sm bg-primary text-primary-foreground border-l border-primary-foreground/10 p-0"
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu-sheet"
+              className="inline-flex h-10 w-10 md:h-11 md:w-11 items-center justify-center rounded-full border border-primary-foreground/20 bg-primary-foreground/5 text-primary-foreground hover:bg-primary-foreground/15 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
+              {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            </button>
+            <SheetContent
+              id="mobile-menu-sheet"
+              side="right"
+              className="w-[85vw] max-w-sm bg-primary text-primary-foreground border-l border-primary-foreground/10 p-0 z-[60]"
+            >
+
               <SheetHeader className="px-6 pt-6 pb-3 text-left">
                 <SheetTitle className="text-primary-foreground font-display text-lg">Menu</SheetTitle>
               </SheetHeader>
