@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Sparkles, ShieldCheck, Plane, Globe2 } from "lucide-react";
+import { Sparkles, ShieldCheck } from "lucide-react";
 import hero from "@/assets/hero-1.jpg";
 import { Button } from "@/components/ui/button";
 
