@@ -7,6 +7,7 @@ import { VisaCard } from "@/components/site/VisaCard";
 import { AirlinesMarquee } from "@/components/site/AirlinesMarquee";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Newsletter } from "@/components/site/Newsletter";
+import { Stats } from "@/components/site/Stats";
 import { Stamp, angleFor } from "@/components/site/Stamp";
 import { FlightPath } from "@/components/site/FlightPath";
 import { packages, visas, posts, services, whyChooseUs } from "@/lib/data";
@@ -21,6 +22,10 @@ function Index() {
   return (
     <SiteLayout>
       <Hero />
+
+      <Stats />
+
+
 
       {/* Flight-path bridge from hero to featured packages */}
       <div className="relative -mt-4 h-14">
