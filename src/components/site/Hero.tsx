@@ -54,23 +54,12 @@ export function Hero() {
               <Link to="/hajj-umrah">Umrah 2026</Link>
             </Button>
           </div>
-          <ul
-            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-sm text-primary-foreground/80"
-            aria-label="Company trust indicators"
-          >
-            <li className="flex items-center gap-2">
+          <div className="mt-10 text-xs sm:text-sm text-primary-foreground/80">
+            <span className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
-              IATA-recognised
-            </li>
-            <li className="hidden sm:flex items-center gap-2">
-              <Globe2 className="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
-              70+ destinations
-            </li>
-            <li className="flex items-center gap-2">
-              <Plane className="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
-              24 h support
-            </li>
-          </ul>
+              &nbsp;24 h support · Trusted since day one
+            </span>
+          </div>
         </div>
       </div>
     </section>
