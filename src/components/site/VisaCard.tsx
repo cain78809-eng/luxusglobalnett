@@ -31,7 +31,7 @@ export function VisaCard({ visa }: { visa: Visa }) {
           <div className="text-xs text-muted-foreground truncate">{visa.type}</div>
         </div>
       </div>
-      <div className="mt-auto pt-4 mt-4 border-t border-border flex items-end justify-between text-xs">
+      <div className="mt-auto pt-4 border-t border-border flex items-end justify-between text-xs">
         <div>
           <div className="uppercase tracking-widest text-[10px] text-muted-foreground">Processing</div>
           <div className="text-foreground/80 font-medium">{visa.processing}</div>
