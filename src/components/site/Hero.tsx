@@ -53,52 +53,6 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Search widget — overlaps hero on md+, stacks cleanly on mobile */}
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <form
-          role="search"
-          aria-label="Find your next journey"
-          className="relative -mt-10 md:-mt-16 z-10 rounded-2xl bg-card border border-border shadow-xl p-4 md:p-5 grid grid-cols-1 md:grid-cols-[1.2fr_1fr_1.4fr_auto] gap-3 items-end"
-          onSubmit={(e) => e.preventDefault()}
-        >
-          <Field id="hero-cat" label="Category">
-            <select id="hero-cat" name="category" className="w-full h-11 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-              <option>Any</option>
-              <option>Visa</option>
-              <option>Package</option>
-              <option>Hajj</option>
-              <option>Umrah</option>
-              <option>Tour</option>
-            </select>
-          </Field>
-          <Field id="hero-dur" label="Duration (days)">
-            <div className="flex gap-2">
-              <input id="hero-dur" name="duration-min" type="number" min="1" inputMode="numeric" placeholder="Min" aria-label="Minimum days" className="w-full h-11 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" />
-              <input name="duration-max" type="number" min="1" inputMode="numeric" placeholder="Max" aria-label="Maximum days" className="w-full h-11 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" />
-            </div>
-          </Field>
-          <Field id="hero-price" label="Price range (PKR)">
-            <div className="flex gap-2">
-              <input id="hero-price" name="price-min" type="number" min="0" inputMode="numeric" placeholder="1,250,000" aria-label="Minimum price in PKR" className="w-full h-11 rounded-lg border border-input bg-background px-3 text-sm tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" />
-              <input name="price-max" type="number" min="0" inputMode="numeric" placeholder="5,750,000" aria-label="Maximum price in PKR" className="w-full h-11 rounded-lg border border-input bg-background px-3 text-sm tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" />
-            </div>
-          </Field>
-          <Button type="submit" className="h-11 bg-primary text-primary-foreground hover:bg-primary/90 gap-2 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
-            <Search className="h-4 w-4" aria-hidden="true" /> Search
-          </Button>
-        </form>
-      </div>
     </section>
-  );
-}
-
-function Field({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
-  return (
-    <div className="block">
-      <label htmlFor={id} className="block text-[10px] uppercase tracking-widest text-muted-foreground mb-1.5 font-medium">
-        {label}
-      </label>
-      {children}
-    </div>
   );
 }
