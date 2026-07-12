@@ -164,11 +164,12 @@ export const posts: Post[] = [
   { slug: "hajj-umrah-guide", title: "The Ultimate Guide to Umrah and Hajj", date: "10 Nov 2025", author: "Luxus Editorial", excerpt: "From documentation to ihram — a practical checklist for first-time pilgrims.", image: umrah },
 ];
 
+// TODO: Replace with real Google Business reviews from client (names, photos, quotes, timestamps).
 export const testimonials = [
-  { name: "Ayesha Rahman", role: "Umrah — Dec 2025", quote: "Every detail was handled — hotel walking distance to Haram, smooth transport, and constant WhatsApp support from Karachi. Truly stress-free.", initials: "AR" },
-  { name: "Faisal Iqbal", role: "Malaysia Group Tour", quote: "Best group tour we've done. Guide knew every hidden spot in KL, and Langkawi was pure magic. Booking again for 2026.", initials: "FI" },
-  { name: "Nadia Khan", role: "Schengen Visa", quote: "Got my Schengen visa approved on the first try. Their documentation team is meticulous — worth every rupee.", initials: "NK" },
-  { name: "Bilal Ahmed", role: "Baku Family Trip", quote: "Excellent value. Custom itinerary for our family of six with airport pickups and Urdu-speaking guide arranged.", initials: "BA" },
+  { name: "Ayesha Rahman", role: "Umrah — Dec 2025", timeAgo: "2 months ago", quote: "Every detail was handled — hotel walking distance to Haram, smooth transport, and constant WhatsApp support from Karachi. Truly stress-free.", initials: "AR" },
+  { name: "Faisal Iqbal", role: "Malaysia Group Tour", timeAgo: "4 months ago", quote: "Best group tour we've done. Guide knew every hidden spot in KL, and Langkawi was pure magic. Booking again for 2026.", initials: "FI" },
+  { name: "Nadia Khan", role: "Schengen Visa", timeAgo: "6 months ago", quote: "Got my Schengen visa approved on the first try. Their documentation team is meticulous — worth every rupee.", initials: "NK" },
+  { name: "Bilal Ahmed", role: "Baku Family Trip", timeAgo: "8 months ago", quote: "Excellent value. Custom itinerary for our family of six with airport pickups and Urdu-speaking guide arranged.", initials: "BA" },
 ];
 
 export type Airline = { name: string; iata: string };

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import { WHATSAPP, PHONE } from "@/lib/data";
@@ -31,28 +31,29 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all ${
-        scrolled
-          ? "bg-primary/95 backdrop-blur-md shadow-md border-b border-primary-foreground/10"
-          : "bg-primary"
-      } text-primary-foreground`}
+      className="fixed inset-x-0 top-3 md:top-5 z-50 px-3 sm:px-4 md:px-6"
+      aria-label="Site header"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 h-20 md:h-20 flex items-center justify-between gap-3">
+      <div
+        className={`mx-auto flex items-center justify-between gap-2 sm:gap-3 rounded-full bg-primary text-primary-foreground border border-primary-foreground/10 shadow-[0_10px_40px_-10px_rgba(3,34,54,0.45)] transition-all
+        ${scrolled ? "h-14 md:h-16 max-w-6xl" : "h-16 md:h-20 max-w-7xl"}
+        pl-3 sm:pl-4 pr-2 sm:pr-3`}
+      >
         <Link to="/" className="flex items-center shrink-0 min-w-0" aria-label="Luxus Global Travel & Tours — Home">
           <img
             src={logo.url}
             alt="Luxus Global Travel & Tours"
-            className="h-12 sm:h-14 md:h-16 w-auto max-w-[70vw] object-contain"
+            className={`w-auto object-contain transition-all ${scrolled ? "h-8 md:h-10" : "h-10 md:h-12"}`}
           />
         </Link>
 
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
+        <nav aria-label="Primary" className="hidden xl:flex items-center gap-0.5 min-w-0">
           {NAV.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="px-3 py-2 text-sm text-primary-foreground/85 hover:text-gold transition-colors relative border-b-2 border-transparent hover:border-gold focus-visible:outline-none focus-visible:text-gold focus-visible:border-gold rounded-sm"
-              activeProps={{ className: "text-gold font-medium border-b-2 border-gold" }}
+              className="px-3 py-2 text-sm text-primary-foreground/85 hover:text-gold transition-colors rounded-full focus-visible:outline-none focus-visible:text-gold focus-visible:ring-2 focus-visible:ring-gold"
+              activeProps={{ className: "text-gold font-medium bg-primary-foreground/5" }}
               activeOptions={{ exact: item.to === "/" }}
             >
               {item.label}
@@ -60,14 +61,16 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Button
-            asChild
-            size="sm"
-            className="hidden md:inline-flex bg-gold text-gold-foreground hover:bg-gold/90 focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a
+            href={WHATSAPP}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Chat on WhatsApp"
+            className="inline-flex h-10 w-10 md:h-11 md:w-11 items-center justify-center rounded-full bg-gold text-gold-foreground hover:bg-gold/90 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
           >
-            <a href={WHATSAPP} target="_blank" rel="noreferrer">Book on WhatsApp</a>
-          </Button>
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+          </a>
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -75,7 +78,7 @@ export function Navbar() {
                 type="button"
                 aria-label={open ? "Close menu" : "Open menu"}
                 aria-expanded={open}
-                className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-md hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="inline-flex h-10 w-10 md:h-11 md:w-11 items-center justify-center rounded-full border border-primary-foreground/20 bg-primary-foreground/5 text-primary-foreground hover:bg-primary-foreground/15 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
               </button>
