@@ -23,6 +23,10 @@ function Index() {
     <SiteLayout>
       <Hero />
 
+      <Stats />
+
+
+
       {/* Flight-path bridge from hero to featured packages */}
       <div className="relative -mt-4 h-14">
         <FlightPath variant="curve" className="absolute inset-0 h-full w-full" />
