@@ -6,7 +6,7 @@ import { PackageCard } from "@/components/site/PackageCard";
 import { VisaCard } from "@/components/site/VisaCard";
 import { AirlinesMarquee } from "@/components/site/AirlinesMarquee";
 import { Testimonials } from "@/components/site/Testimonials";
-import { Newsletter } from "@/components/site/Newsletter";
+import { ContactForm } from "@/components/site/ContactForm";
 import { Stats } from "@/components/site/Stats";
 import { Stamp, angleFor } from "@/components/site/Stamp";
 import { FlightPath } from "@/components/site/FlightPath";
@@ -193,7 +193,7 @@ function Index() {
         </div>
       </section>
 
-      <Newsletter />
+      <ContactForm />
     </SiteLayout>
   );
 }
