@@ -50,7 +50,7 @@ export function PackageCard({ pkg }: { pkg: Package }) {
           <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5 text-primary/70" aria-hidden="true" /> {pkg.date}</span>
           <span className="ml-auto text-foreground/60">{pkg.days} days</span>
         </div>
-        <div className="mt-auto pt-5 flex items-end justify-between border-t border-border mt-5">
+        <div className="mt-auto pt-5 border-t border-border flex items-end justify-between">
           <div>
             <div className="text-[10px] uppercase tracking-widest text-muted-foreground">From</div>
             <div className="font-display text-xl font-semibold text-primary tabular-nums">{formatPKR(pkg.price)}</div>
