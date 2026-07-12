@@ -57,7 +57,7 @@ export function Hero() {
           <div className="mt-10 text-xs sm:text-sm text-primary-foreground/80">
             <span className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
-              &nbsp;24 h support · Trusted since day one
+              24 h support · Trusted since day one
             </span>
           </div>
         </div>
