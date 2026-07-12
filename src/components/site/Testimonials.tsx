@@ -24,7 +24,7 @@ export function Testimonials() {
           <h2 className="mt-3 font-display text-3xl md:text-5xl font-semibold leading-tight">
             Words From Those Who
             <br />
-            <em className="text-gold not-italic italic font-serif">Traveled With Us</em>
+            <em className="text-gold italic font-display">Traveled With Us</em>
           </h2>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
