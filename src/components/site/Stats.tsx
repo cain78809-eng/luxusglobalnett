@@ -1,8 +1,7 @@
-// TODO: Replace [X] placeholders with real figures once client confirms.
 const stats = [
-  { value: "[X]+", label: "Years of Experience" },
-  { value: "[X]+", label: "Happy Travelers" },
-  { value: "[X]+", label: "Countries Covered" },
+  { value: "12+", label: "Years of Experience" },
+  { value: "5,000+", label: "Happy Travelers" },
+  { value: "15+", label: "Countries Covered" },
   { value: "24/7", label: "Local & Emergency Assistance" },
 ];
 
