@@ -22,7 +22,7 @@ export function Stamp({
   variant?: "onDark" | "onLight";
 }) {
   const C =
-    (Icons as unknown as Record<string, React.ComponentType<{ className?: string; strokeWidth?: number }>>)[icon] ??
+    (Icons as unknown as Record<string, React.ComponentType<{ className?: string; strokeWidth?: number; style?: CSSProperties }>>)[icon] ??
     Icons.Stamp;
 
   const diameter = px ?? SIZE_PX[size];
