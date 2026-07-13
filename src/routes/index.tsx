@@ -8,7 +8,7 @@ import { AirlinesMarquee } from "@/components/site/AirlinesMarquee";
 import { Testimonials } from "@/components/site/Testimonials";
 import { ContactForm } from "@/components/site/ContactForm";
 import { Stats } from "@/components/site/Stats";
-import { Stamp, angleFor } from "@/components/site/Stamp";
+import { Stamp, sizeFor } from "@/components/site/Stamp";
 import { FlightPath } from "@/components/site/FlightPath";
 import { packages, visas, posts, services, whyChooseUs } from "@/lib/data";
 import { Button } from "@/components/ui/button";
@@ -73,25 +73,38 @@ function Index() {
               <Link to="/about">More about us</Link>
             </Button>
           </div>
-          {/* Why choose us — asymmetric bento with 24h emergency as wide highlight */}
-          <div className="grid gap-4 sm:grid-cols-6">
-            {whyChooseUs.map((w, i) => {
-              const wide = /emergency|24/i.test(w.title);
-              const span = wide ? "sm:col-span-6" : i % 3 === 0 ? "sm:col-span-3" : "sm:col-span-3";
-              const offset = i % 2 === 1 ? "sm:translate-y-3" : "";
-              return (
-                <div
-                  key={w.title}
-                  className={`${span} ${offset} rounded-2xl bg-card border border-border p-5 flex ${wide ? "sm:flex-row sm:items-center gap-6" : "flex-col"}`}
-                >
-                  <Stamp icon={w.icon} angle={angleFor(w.title, 6)} size={wide ? "lg" : "md"} variant="onLight" />
-                  <div className={wide ? "flex-1" : "mt-4"}>
-                    <div className="font-display font-semibold">{w.title}</div>
-                    <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{w.desc}</p>
-                  </div>
-                </div>
-              );
-            })}
+          {/* Why choose us — dividerless numbered list, no card chrome */}
+          <div className="relative">
+            <div className="absolute left-0 top-0 h-full w-px bg-gradient-to-b from-gold/0 via-gold/40 to-gold/0 hidden sm:block" />
+            <ol className="divide-y divide-border/70">
+              {whyChooseUs.map((w, i) => {
+                const angles = [-5, 3, -2, 4, -3];
+                const sizes = [72, 84, 76, 80, 88];
+                const n = String(i + 1).padStart(2, "0");
+                return (
+                  <li
+                    key={w.title}
+                    className="group grid grid-cols-[auto_1fr] items-start gap-5 py-6 sm:py-7 sm:pl-8"
+                  >
+                    <div className="relative">
+                      <Stamp
+                        icon={w.icon}
+                        angle={angles[i % angles.length]}
+                        px={sizes[i % sizes.length]}
+                        variant="onLight"
+                      />
+                      <span className="absolute -top-1 -left-2 font-display text-[11px] font-semibold tracking-[0.2em] text-gold bg-background px-1.5 py-0.5 rounded-sm border border-gold/40">
+                        {n}
+                      </span>
+                    </div>
+                    <div className="min-w-0 pt-2">
+                      <div className="font-display text-lg font-semibold leading-snug">{w.title}</div>
+                      <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed max-w-md">{w.desc}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         </div>
       </section>
@@ -105,30 +118,37 @@ function Index() {
             <div className="text-xs uppercase tracking-[0.24em] text-gold font-semibold">Our Professional Services</div>
             <h2 className="mt-2 font-display text-3xl md:text-5xl font-semibold">Everything you need under one roof.</h2>
           </div>
-          {/* Asymmetric stamp bento */}
+          {/* Asymmetric stamp bento — genuine variation in span, offset, rotation, size, and icon side */}
           <div className="mt-14 grid gap-5 sm:grid-cols-6 lg:grid-cols-12">
             {services.map((s, i) => {
-              // vary spans + vertical offsets so it doesn't read as a machine grid
               const spans = [
-                "sm:col-span-3 lg:col-span-4",
-                "sm:col-span-3 lg:col-span-3",
-                "sm:col-span-3 lg:col-span-5",
-                "sm:col-span-3 lg:col-span-3",
+                "sm:col-span-6 lg:col-span-7", // featured — wider
                 "sm:col-span-3 lg:col-span-5",
                 "sm:col-span-3 lg:col-span-4",
-                "sm:col-span-3 lg:col-span-3",
-                "sm:col-span-6 lg:col-span-5",
+                "sm:col-span-3 lg:col-span-4",
+                "sm:col-span-6 lg:col-span-4",
+                "sm:col-span-3 lg:col-span-5",
+                "sm:col-span-3 lg:col-span-4",
+                "sm:col-span-6 lg:col-span-8",
               ];
-              const offset = i % 3 === 1 ? "lg:translate-y-4" : i % 3 === 2 ? "lg:-translate-y-2" : "";
+              const offsets = ["", "lg:translate-y-6", "lg:-translate-y-3", "lg:translate-y-2", "lg:-translate-y-5", "lg:translate-y-4", "", "lg:-translate-y-2"];
+              const angles = [-5, 3, -2, 4, -3, 2, -4, 5];
+              const baseSizes = [96, 72, 80, 76, 84, 74, 82, 78];
+              const iconLeft = i % 2 === 0; // alternate on mobile
+              const featured = i === 0;
+              const px = sizeFor(s.title, baseSizes[i % baseSizes.length], 6);
               return (
                 <div
                   key={s.title}
-                  className={`${spans[i % spans.length]} ${offset} group relative rounded-2xl border border-primary-foreground/10 bg-primary-foreground/[0.03] p-6 hover:bg-primary-foreground/[0.06] hover:border-gold/40 transition flex items-start gap-5`}
+                  className={`${spans[i % spans.length]} ${offsets[i % offsets.length]} group relative rounded-2xl border border-primary-foreground/10 bg-primary-foreground/[0.03] hover:bg-primary-foreground/[0.06] hover:border-gold/40 transition ${featured ? "p-7 sm:p-8" : "p-6"} flex items-start gap-5 ${iconLeft ? "flex-row" : "flex-row-reverse"}`}
                 >
-                  <Stamp icon={s.icon} angle={angleFor(s.title, 7)} size="md" />
-                  <div className="min-w-0">
-                    <div className="font-display font-semibold text-lg">{s.title}</div>
-                    <p className="mt-1 text-sm text-primary-foreground/70 leading-relaxed">{s.desc}</p>
+                  <Stamp icon={s.icon} angle={angles[i % angles.length]} px={px} />
+                  <div className={`min-w-0 flex-1 ${iconLeft ? "" : "text-right"}`}>
+                    {featured && (
+                      <div className="text-[10px] uppercase tracking-[0.24em] text-gold font-semibold mb-1.5">Signature service</div>
+                    )}
+                    <div className={`font-display font-semibold ${featured ? "text-xl md:text-2xl" : "text-lg"}`}>{s.title}</div>
+                    <p className={`mt-1 leading-relaxed text-primary-foreground/70 ${featured ? "text-[15px]" : "text-sm"}`}>{s.desc}</p>
                   </div>
                 </div>
               );
