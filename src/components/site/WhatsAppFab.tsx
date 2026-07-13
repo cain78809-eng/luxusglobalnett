@@ -8,7 +8,12 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 h-14 w-14 rounded-full bg-emerald-600 text-white grid place-items-center shadow-lg hover:scale-105 transition"
+      style={{
+        position: "fixed",
+        right: "max(1.25rem, env(safe-area-inset-right))",
+        bottom: "max(1.25rem, env(safe-area-inset-bottom))",
+      }}
+      className="z-50 h-14 w-14 rounded-full bg-emerald-600 text-white grid place-items-center shadow-lg ring-4 ring-emerald-600/15 hover:scale-105 transition"
     >
       <MessageCircle className="h-6 w-6" />
     </a>
