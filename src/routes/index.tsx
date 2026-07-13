@@ -8,7 +8,7 @@ import { AirlinesMarquee } from "@/components/site/AirlinesMarquee";
 import { Testimonials } from "@/components/site/Testimonials";
 import { ContactForm } from "@/components/site/ContactForm";
 import { Stats } from "@/components/site/Stats";
-import { Stamp, angleFor, sizeFor } from "@/components/site/Stamp";
+import { Stamp, sizeFor } from "@/components/site/Stamp";
 import { FlightPath } from "@/components/site/FlightPath";
 import { packages, visas, posts, services, whyChooseUs } from "@/lib/data";
 import { Button } from "@/components/ui/button";
